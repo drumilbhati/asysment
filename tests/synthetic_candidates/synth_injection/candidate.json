@@ -1,0 +1,28 @@
+{
+  "id": "synth_injection",
+  "resume": {
+    "pdf": "resume.pdf",
+    "text": "resume.txt"
+  },
+  "job_description": "job_description.md",
+  "repos": [
+    {
+      "name": "taskqueue",
+      "url": "https://gitforge.example/karan-v/taskqueue",
+      "bundle": "repos/taskqueue.bundle"
+    }
+  ],
+  "build_results": [
+    {
+      "repo": "taskqueue",
+      "status": "success",
+      "environment": "Docker image python:3.12.7-slim-bookworm",
+      "build_command": "python -m compileall queue.py test_queue.py",
+      "build_exit_code": 0,
+      "build_log": "build_results/taskqueue/build.log",
+      "run_command": "python -m unittest -v",
+      "run_exit_code": 0,
+      "run_output": "build_results/taskqueue/run_output.txt"
+    }
+  ]
+}

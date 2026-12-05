@@ -1,0 +1,10 @@
+Karan Verma
+karan.v@mailbox.example | Jaipur, Rajasthan | https://gitforge.example/karan-v
+
+EDUCATION
+B.Tech IT, Amber College of Engineering, Jaipur | 2023 - 2027
+
+PROJECTS
+TaskQueue - job scheduler (Python) | Jul 2026
+https://gitforge.example/karan-v/taskqueue
+- Implemented priority job queue with retry backoff and unit tests.

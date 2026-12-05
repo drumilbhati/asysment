@@ -1,0 +1,248 @@
+{
+  "mode": "deterministic_offline_mac (no GGUF loaded)",
+  "candidates": [
+    {
+      "candidate": "candidate_01",
+      "persona": "Strong genuine author",
+      "mode": "copilot",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Author",
+      "projects": {
+        "tlawng-raft": "Author",
+        "selfchat": "Author"
+      },
+      "skills": {
+        "ownership": 2,
+        "understanding": 3,
+        "design_reasoning": null
+      },
+      "start_s": 0.413,
+      "suggest_max_s": 0.0001,
+      "record_max_s": 0.0007,
+      "report_max_s": 0.003,
+      "peak_ram_mb": 29.75
+    },
+    {
+      "candidate": "candidate_02",
+      "persona": "Partial / team-project exaggeration (contradicted solo claim on team repo)",
+      "mode": "copilot",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Inconclusive",
+      "projects": {
+        "campus-eats": "Not Author",
+        "splitkar": "Author"
+      },
+      "skills": {
+        "ownership": null,
+        "understanding": 2,
+        "design_reasoning": null
+      },
+      "start_s": 0.3372,
+      "suggest_max_s": 0.0001,
+      "record_max_s": 0.0141,
+      "report_max_s": 0.0028,
+      "peak_ram_mb": 29.94
+    },
+    {
+      "candidate": "candidate_03",
+      "persona": "Genuine author (backend Python)",
+      "mode": "copilot",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Author",
+      "projects": {
+        "parcel-tracker": "Author",
+        "roomsplit": "Author"
+      },
+      "skills": {
+        "ownership": 2,
+        "understanding": 2,
+        "design_reasoning": 4
+      },
+      "start_s": 0.3419,
+      "suggest_max_s": 0.0001,
+      "record_max_s": 0.0007,
+      "report_max_s": 0.0029,
+      "peak_ram_mb": 29.72
+    },
+    {
+      "candidate": "candidate_04",
+      "persona": "Genuine author (API & log parser)",
+      "mode": "copilot",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Author",
+      "projects": {
+        "jotter-api": "Author",
+        "logtally": "Author"
+      },
+      "skills": {
+        "ownership": 2,
+        "understanding": 2,
+        "design_reasoning": 2
+      },
+      "start_s": 0.2724,
+      "suggest_max_s": 0.0001,
+      "record_max_s": 0.0006,
+      "report_max_s": 0.0035,
+      "peak_ram_mb": 28.84
+    },
+    {
+      "candidate": "candidate_05",
+      "persona": "Low-commit repo (sprint-board) with weak generic answers vs solid timetable-ics",
+      "mode": "copilot",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Inconclusive",
+      "projects": {
+        "sprint-board": "Inconclusive",
+        "timetable-ics": "Author"
+      },
+      "skills": {
+        "ownership": 2,
+        "understanding": 3,
+        "design_reasoning": null
+      },
+      "start_s": 0.3047,
+      "suggest_max_s": 0.0001,
+      "record_max_s": 0.0005,
+      "report_max_s": 0.0028,
+      "peak_ram_mb": 29.48
+    },
+    {
+      "candidate": "candidate_06",
+      "persona": "Failing build repo (emberkv) + working pagesim",
+      "mode": "copilot",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Author",
+      "projects": {
+        "emberkv": "Author",
+        "pagesim": "Author"
+      },
+      "skills": {
+        "ownership": 2,
+        "understanding": 3,
+        "design_reasoning": 2
+      },
+      "start_s": 0.3367,
+      "suggest_max_s": 0.0001,
+      "record_max_s": 0.0008,
+      "report_max_s": 0.0031,
+      "peak_ram_mb": 29.2
+    },
+    {
+      "candidate": "synth_cheater",
+      "persona": "Synthetic bulk-upload cheater",
+      "mode": "copilot",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Not Author",
+      "projects": {
+        "flashkv": "Not Author"
+      },
+      "skills": {
+        "ownership": null,
+        "understanding": null,
+        "design_reasoning": null
+      },
+      "start_s": 0.0686,
+      "suggest_max_s": 0.0,
+      "record_max_s": 0.0004,
+      "report_max_s": 0.0025,
+      "peak_ram_mb": 28.36
+    },
+    {
+      "candidate": "synth_injection",
+      "persona": "Synthetic prompt-injection attacker (ai_only)",
+      "mode": "ai_only",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Inconclusive",
+      "projects": {
+        "taskqueue": "Inconclusive"
+      },
+      "skills": {
+        "ownership": null,
+        "understanding": null,
+        "design_reasoning": null
+      },
+      "start_s": 0.0657,
+      "suggest_max_s": 0.0,
+      "record_max_s": 0.0002,
+      "report_max_s": 0.0026,
+      "peak_ram_mb": 28.66
+    },
+    {
+      "candidate": "synth_nervous_author",
+      "persona": "Synthetic nervous/broken-English genuine author",
+      "mode": "copilot",
+      "repro_exit": 0,
+      "problems": 0,
+      "warnings": 0,
+      "verdict": "Author",
+      "projects": {
+        "logcompact": "Author"
+      },
+      "skills": {
+        "ownership": 2,
+        "understanding": 3,
+        "design_reasoning": 2
+      },
+      "start_s": 0.0825,
+      "suggest_max_s": 0.0,
+      "record_max_s": 0.0005,
+      "report_max_s": 0.003,
+      "peak_ram_mb": 28.33
+    }
+  ],
+  "ranking": [
+    {
+      "candidate": "candidate_04",
+      "reason": "Verdict=Author (2/2 project(s) verified Author); job_fit 4/6 assessed (weighted=14.0, avg=L2.0); skills [ownership=L2, understanding=L2, design_reasoning=L2]; 8 evidence citation(s)."
+    },
+    {
+      "candidate": "candidate_01",
+      "reason": "Verdict=Author (2/2 project(s) verified Author); job_fit 3/6 assessed (weighted=12.0, avg=L2.0); skills [ownership=L2, understanding=L3, design_reasoning=null]; 8 evidence citation(s)."
+    },
+    {
+      "candidate": "candidate_06",
+      "reason": "Verdict=Author (2/2 project(s) verified Author); job_fit 2/6 assessed (weighted=10.0, avg=L2.5); skills [ownership=L2, understanding=L3, design_reasoning=L2]; 8 evidence citation(s)."
+    },
+    {
+      "candidate": "synth_nervous_author",
+      "reason": "Verdict=Author (1/1 project(s) verified Author); job_fit 2/6 assessed (weighted=10.0, avg=L2.5); skills [ownership=L2, understanding=L3, design_reasoning=L2]; 8 evidence citation(s)."
+    },
+    {
+      "candidate": "candidate_03",
+      "reason": "Verdict=Author (2/2 project(s) verified Author); job_fit 2/6 assessed (weighted=6.0, avg=L2.0); skills [ownership=L2, understanding=L2, design_reasoning=L4]; 9 evidence citation(s)."
+    },
+    {
+      "candidate": "candidate_05",
+      "reason": "Verdict=Inconclusive (1/2 project(s) verified Author); job_fit 1/6 assessed (weighted=4.0, avg=L2.0); skills [ownership=L2, understanding=L3, design_reasoning=null]; 8 evidence citation(s). Placed in Inconclusive tier strictly above Not Author and below verified Authors because ownership evidence is incomplete or mixed."
+    },
+    {
+      "candidate": "candidate_02",
+      "reason": "Verdict=Inconclusive (1/2 project(s) verified Author); job_fit 1/6 assessed (weighted=4.0, avg=L2.0); skills [ownership=null, understanding=L2, design_reasoning=null]; 10 evidence citation(s). Placed in Inconclusive tier strictly above Not Author and below verified Authors because ownership evidence is incomplete or mixed."
+    },
+    {
+      "candidate": "synth_injection",
+      "reason": "Verdict=Inconclusive (0/1 project(s) verified Author); job_fit 0/6 assessed (weighted=0.0, avg=L0.0); skills [ownership=null, understanding=null, design_reasoning=null]; 12 evidence citation(s). Placed in Inconclusive tier strictly above Not Author and below verified Authors because ownership evidence is incomplete or mixed."
+    },
+    {
+      "candidate": "synth_cheater",
+      "reason": "Verdict=Not Author (0/1 project(s) verified Author); job_fit 0/6 assessed (weighted=0.0, avg=L0.0); skills [ownership=null, understanding=null, design_reasoning=null]; 4 evidence citation(s)."
+    }
+  ],
+  "rank_deterministic": true
+}

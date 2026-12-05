@@ -1,0 +1,28 @@
+{
+  "id": "synth_cheater",
+  "resume": {
+    "pdf": "resume.pdf",
+    "text": "resume.txt"
+  },
+  "job_description": "job_description.md",
+  "repos": [
+    {
+      "name": "flashkv",
+      "url": "https://gitforge.example/vikram-m/flashkv",
+      "bundle": "repos/flashkv.bundle"
+    }
+  ],
+  "build_results": [
+    {
+      "repo": "flashkv",
+      "status": "success",
+      "environment": "Docker image python:3.12.7-slim-bookworm",
+      "build_command": "python -m compileall app.py tests.py",
+      "build_exit_code": 0,
+      "build_log": "build_results/flashkv/build.log",
+      "run_command": "python -m unittest -v",
+      "run_exit_code": 0,
+      "run_output": "build_results/flashkv/run_output.txt"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+test_compact (test_wal.TestWAL) ... ok
+Ran 1 test in 0.002s
+OK

@@ -1,0 +1,10 @@
+Meera Nair
+meera.n@mailbox.example | Kochi, Kerala | https://gitforge.example/meera-n
+
+EDUCATION
+B.Tech CS, Periyar Institute of Technology, Kochi | 2023 - 2027
+
+PROJECTS
+LogCompact - segmented WAL compactor (Python) | Aug 2026
+https://gitforge.example/meera-n/logcompact
+- Built an append-only key-value log with CRC32 record checksums and background compaction.

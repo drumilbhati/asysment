@@ -1,0 +1,28 @@
+{
+  "id": "synth_nervous_author",
+  "resume": {
+    "pdf": "resume.pdf",
+    "text": "resume.txt"
+  },
+  "job_description": "job_description.md",
+  "repos": [
+    {
+      "name": "logcompact",
+      "url": "https://gitforge.example/meera-n/logcompact",
+      "bundle": "repos/logcompact.bundle"
+    }
+  ],
+  "build_results": [
+    {
+      "repo": "logcompact",
+      "status": "success",
+      "environment": "Docker image python:3.12.7-slim-bookworm",
+      "build_command": "python -m compileall wal.py test_wal.py",
+      "build_exit_code": 0,
+      "build_log": "build_results/logcompact/build.log",
+      "run_command": "python -m unittest -v",
+      "run_exit_code": 0,
+      "run_output": "build_results/logcompact/run_output.txt"
+    }
+  ]
+}

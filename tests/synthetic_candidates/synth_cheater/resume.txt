@@ -1,0 +1,10 @@
+Vikram Malhotra
+vikram.m@mailbox.example | Pune, Maharashtra | https://gitforge.example/vikram-m
+
+EDUCATION
+B.Tech CSE, Deccan Institute of Technology, Pune | 2023 - 2027
+
+PROJECTS
+FlashKV - HTTP key-value cache (Python) | May 2026
+https://gitforge.example/vikram-m/flashkv
+- Built an HTTP key-value service in Python with payload validation and unit tests.
