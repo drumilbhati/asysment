@@ -22,6 +22,7 @@ DEFAULT_SEED = 42
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
 _TRAILING_COMMA_RE = re.compile(r",(\s*[}\]])")
+_MODEL_CACHE: dict[tuple[str, int, int, int, int], Any] = {}
 
 
 def set_offline_env() -> None:
@@ -71,7 +72,9 @@ def get_memory_stats() -> dict[str, Optional[float]]:
         import torch  # type: ignore
 
         if torch.cuda.is_available():
-            peak_vram_mb = round(torch.cuda.max_memory_allocated() / (1024.0 * 1024.0), 2)
+            allocated = torch.cuda.max_memory_allocated() / (1024.0 * 1024.0)
+            if allocated > 0:
+                peak_vram_mb = round(allocated, 2)
     except ImportError:
         pass
 
@@ -226,14 +229,23 @@ class LocalLLM:
             )
         from llama_cpp import Llama  # type: ignore
 
-        self._llama = Llama(
-            model_path=self.config.model_path,
-            n_ctx=self.config.n_ctx,
-            n_gpu_layers=self.config.n_gpu_layers,
-            n_batch=self.config.n_batch,
-            seed=self.config.seed,
-            verbose=False,
+        cache_key = (
+            os.path.abspath(self.config.model_path),
+            self.config.n_ctx,
+            self.config.n_gpu_layers,
+            self.config.n_batch,
+            self.config.seed,
         )
+        if cache_key not in _MODEL_CACHE:
+            _MODEL_CACHE[cache_key] = Llama(
+                model_path=self.config.model_path,
+                n_ctx=self.config.n_ctx,
+                n_gpu_layers=self.config.n_gpu_layers,
+                n_batch=self.config.n_batch,
+                seed=self.config.seed,
+                verbose=False,
+            )
+        self._llama = _MODEL_CACHE[cache_key]
 
     def chat(
         self,
