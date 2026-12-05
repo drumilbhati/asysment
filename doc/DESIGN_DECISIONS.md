@@ -16,9 +16,9 @@
 
 1. **Submission Target:** Google Colab notebook (`1x NVIDIA T4`, 16 GB VRAM, ~12 GB system RAM).
    - *Implication:* Keep peak system RAM comfortably below 10 GB and VRAM comfortably below 14 GB. Keep logic inside the `interviewer/` Python package and keep the notebook thin, ending strictly with `from harness import run; run(MyCopilot())`.
-2. **Local LLM & Runtime Stack:** `llama-cpp-python==0.3.1` (CUDA `cu124` prebuilt wheel) + single 4-bit GGUF model `Qwen/Qwen2.5-Coder-7B-Instruct-GGUF` (`qwen2.5-coder-7b-instruct-q4_k_m.gguf`, revision `13fb94bfda8c8cf22497dc57b78f391a9acb426a`, ~4.68 GB file).
+2. **Local LLM & Runtime Stack:** `llama-cpp-python==0.3.37` (CUDA `cu130` prebuilt wheel for Colab Python 3.13) + `diskcache==5.6.3` + single 4-bit GGUF model `Qwen/Qwen2.5-Coder-7B-Instruct-GGUF` (`qwen2.5-coder-7b-instruct-q4_k_m.gguf`, revision `13fb94bfda8c8cf22497dc57b78f391a9acb426a`, ~4.68 GB file).
    - *Rationale:* Fits comfortably in T4 16 GB VRAM with `n_gpu_layers=-1` and 8K context, requires minimal system RAM (~1–2 GB outside weights vs PyTorch/vLLM), has strong code-comprehension capability, and delivers low per-turn latency (< 20s).
-3. **Structured Output Strategy:** Prompt-based JSON with `pydantic==2.10.6` / schema validation and a deterministic repair + retry loop.
+3. **Structured Output Strategy:** Prompt-based JSON with `pydantic==2.14.4` / schema validation and a deterministic repair + retry loop.
    - *Rationale:* Avoids grammar-compilation overhead while keeping outputs schema-valid via deterministic JSON extraction, syntax repair (fences/trailing commas/outermost object), and bounded zero-temperature retries.
 - **Offline & Determinism Guarantees:**
    - Download pinned GGUF weights and verify SHA-256 checksum (`509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c`) in notebook setup cells, then set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` before instantiating `MyCopilot()`.

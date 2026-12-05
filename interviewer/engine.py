@@ -249,10 +249,11 @@ class InterviewEngine:
                         f"TARGET AREA: {seed.area}\nTARGET PROJECT: {seed.project}\n"
                         f"SEED QUESTION: {seed.question}\n"
                         f"PRIOR TURNS:\n{self._prior_summary()}\n\n"
-                        f"CODE CONTEXT:\n{frame_untrusted(ctx[:2400], seed.project)}"
+                        f"CODE CONTEXT:\n{frame_untrusted(ctx[:1400], seed.project)}"
                     ),
                     required_keys=("question", "reason"),
-                    max_tokens=180,
+                    max_tokens=140,
+                    max_retries=0,
                 )
                 cand_q = to_single_line(str(adapted.get("question", "")))
                 cand_r = to_single_line(str(adapted.get("reason", "")))
@@ -522,7 +523,7 @@ class InterviewEngine:
             f"UNCERTAINTY MARKERS: {uncert}\n\n"
             f"JD REQUIREMENTS:\n{jd_list}\n\n"
             f"PRIOR TURNS:\n{self._prior_summary()}\n\n"
-            f"CODE & GIT CONTEXT:\n{frame_untrusted(ctx[:3200], project or 'repo')}"
+            f"CODE & GIT CONTEXT:\n{frame_untrusted(ctx[:1800], project or 'repo')}"
         )
 
         try:
@@ -530,7 +531,8 @@ class InterviewEngine:
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
                 required_keys=("assessment", "verdict_signal", "level", "note_group", "note_text", "follow_up"),
-                max_tokens=360,
+                max_tokens=240,
+                max_retries=1,
             )
             lvl = res.get("level")
             if lvl not in (1, 2, 3, 4):

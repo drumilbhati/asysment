@@ -7,7 +7,7 @@
 
 ## 2. Run Setup & Offline Verification
 - Run the setup cells top-to-bottom:
-  - Installs pinned `llama-cpp-python==0.3.1` (`cu124` wheel), `huggingface-hub==0.35.1`, and `pydantic==2.10.6`.
+  - Installs pinned `llama-cpp-python==0.3.37` (`cu130` wheel), `diskcache==5.6.3`, `huggingface-hub==1.33.0`, and `pydantic==2.14.4`.
   - Downloads `Qwen/Qwen2.5-Coder-7B-Instruct-GGUF` (`qwen2.5-coder-7b-instruct-q4_k_m.gguf`) at pinned revision `13fb94bfda8c8cf22497dc57b78f391a9acb426a`, verifies its SHA-256 (`509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c`), and locks `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`.
 - The final cell strictly executes:
   ```python

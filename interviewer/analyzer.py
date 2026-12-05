@@ -487,8 +487,8 @@ def analyze_candidate(
     build_results: list[dict[str, Any]],
     validator: EvidenceValidator,
     llm: Optional[LocalLLM] = None,
-    top_n_files: int = 6,
-    max_context_chars: int = 11000,
+    top_n_files: int = 4,
+    max_context_chars: int = 5500,
 ) -> CandidateAnalysis:
     """Perform deterministic parsing, git forensics, attribution, and code context extraction."""
     identity = extract_candidate_identity(resume_text, repos=repos)

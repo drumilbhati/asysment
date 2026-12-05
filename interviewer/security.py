@@ -311,7 +311,8 @@ def normalize_answer_for_grading(
                 f"Candidate answer:\n{frame_untrusted(raw[:3000], 'candidate_answer')}"
             ),
             required_keys=("technical_claims", "uncertainty_markers", "normalized_summary"),
-            max_tokens=320,
+            max_tokens=160,
+            max_retries=0,
         )
         claims = [str(c).strip() for c in result.get("technical_claims", []) if str(c).strip()]
         uncert = [str(u).strip() for u in result.get("uncertainty_markers", []) if str(u).strip()]

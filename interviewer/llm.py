@@ -193,11 +193,11 @@ class LLMConfig:
     """Configuration for deterministic local llama.cpp inference."""
 
     model_path: Optional[str] = None
-    n_ctx: int = 8192
+    n_ctx: int = 4096
     n_gpu_layers: int = -1
     n_batch: int = 512
     seed: int = DEFAULT_SEED
-    max_tokens: int = 1024
+    max_tokens: int = 900
 
 
 class LocalLLM:
@@ -235,22 +235,30 @@ class LocalLLM:
             verbose=False,
         )
 
-    def chat(self, messages: list[dict[str, str]], max_tokens: Optional[int] = None) -> str:
+    def chat(
+        self,
+        messages: list[dict[str, str]],
+        max_tokens: Optional[int] = None,
+        json_mode: bool = False,
+    ) -> str:
         """Run a deterministic zero-temperature chat completion."""
         tokens = max_tokens if max_tokens is not None else self.config.max_tokens
         if self._backend_fn is not None:
             return self._backend_fn(messages, tokens)
 
         self._ensure_loaded()
-        response = self._llama.create_chat_completion(
-            messages=messages,
-            max_tokens=tokens,
-            temperature=0.0,
-            top_p=1.0,
-            top_k=1,
-            repeat_penalty=1.0,
-            seed=self.config.seed,
-        )
+        kwargs: dict[str, Any] = {
+            "messages": messages,
+            "max_tokens": tokens,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "top_k": 1,
+            "repeat_penalty": 1.0,
+            "seed": self.config.seed,
+        }
+        if json_mode:
+            kwargs["response_format"] = {"type": "json_object"}
+        response = self._llama.create_chat_completion(**kwargs)
         return response["choices"][0]["message"]["content"]
 
     def generate_json(
@@ -260,7 +268,7 @@ class LocalLLM:
         schema_model: Optional[Type[Any]] = None,
         required_keys: Optional[Iterable[str]] = None,
         max_tokens: Optional[int] = None,
-        max_retries: int = 2,
+        max_retries: int = 1,
     ) -> Any:
         """Generate a validated JSON object/array with deterministic repair retries."""
         messages = [
@@ -268,7 +276,7 @@ class LocalLLM:
                 "role": "system",
                 "content": (
                     f"{system_prompt.strip()}\n\n"
-                    "Respond with valid JSON only. Do not include markdown fences or extra commentary."
+                    "Respond with compact valid JSON only (no newlines/indentation, no markdown fences)."
                 ),
             },
             {"role": "user", "content": user_prompt.strip()},
@@ -277,7 +285,7 @@ class LocalLLM:
         last_error: Optional[Exception] = None
         last_raw = ""
         for attempt in range(max_retries + 1):
-            last_raw = self.chat(messages, max_tokens=max_tokens)
+            last_raw = self.chat(messages, max_tokens=max_tokens, json_mode=True)
             try:
                 return parse_and_validate_json(
                     last_raw, schema_model=schema_model, required_keys=required_keys
@@ -286,13 +294,13 @@ class LocalLLM:
                 last_error = exc
                 if attempt >= max_retries:
                     break
-                messages.append({"role": "assistant", "content": last_raw})
+                messages.append({"role": "assistant", "content": last_raw[:500]})
                 messages.append(
                     {
                         "role": "user",
                         "content": (
                             f"Your previous reply failed JSON/schema validation: {exc}. "
-                            "Return ONLY the corrected valid JSON matching the required structure."
+                            "Return ONLY compact valid JSON matching the required keys."
                         ),
                     }
                 )
